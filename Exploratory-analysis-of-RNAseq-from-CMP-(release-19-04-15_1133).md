@@ -73,8 +73,8 @@ but the CMP dataset retains more genes (15991 against 15388).
 
 
 <p align="center">
-  <img align="left" src="pics/samples_voomComBat.png" width="400" height="400"/>
-  <img align="right" src="pics/genes_voomComBat.png" width="400" height="400"/>
+  <img align="left" src="pics/samples_voomComBat.png" width="300" height="300"/>
+  <img align="right" src="pics/genes_voomComBat.png" width="300" height="300"/>
 </p>
 <sub>Figure 6. Shared number of samples and genes.</sub>
 
