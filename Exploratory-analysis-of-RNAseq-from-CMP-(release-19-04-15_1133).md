@@ -40,8 +40,7 @@ Interestingly, there are two visible groups that are not based on the institutio
 In fact, that separation does not match with any biological variable that is given in the matainformation of the samples.
 
 <p align="center">
-  <img align="left" src="pics/rnaseq_2019-06-26_PCA.png"/>
-  <img align="right" src="pics/rnaseq_2019-06-26_PCAcomBat.png"/>
+  <img align="left" src="pics/rnaseq_2019-06-26_PCA.png"  width="320" height="250"/><img align="right" src="pics/rnaseq_2019-06-26_PCAcomBat.png" width="320" height="250"/>
 
 </p>
 <sub>Figure 3. First 2 principal components PCA before (left) and (after) batch correction using ComBat.</sub>
