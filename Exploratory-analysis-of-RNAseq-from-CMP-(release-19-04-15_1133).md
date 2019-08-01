@@ -2,25 +2,18 @@ The RNAseq dataset is released by [Cell Model Passports](https://cellmodelpasspo
 in a table of 4 columns: gene, raw_counts, rfpk and dataset. The samples come from two different sources: 
 Sanger Institute and Broad CCLE institute. They represent a total of 1081 unique samples (Figure 1).
 The two sources are not only different in the number of sampless,
-but they also differ in the number of genes they retrive and the depth of sequencing (Figure 2 and 3).
+but they also differ in the number of genes they retrive and the depth of sequencing (Figure 1 and 2).
 
 <p align="center">
   <img align="left" src="pics/venn_samples_BS.png" width="320" height="300"/>
   <img align="right" src="pics/venn_samples_BS.png" width="320" height="300"/>
 </p>
-<sub>Figure 1. Distribution of samples based on the institution.</sub>
-
-
-<p align="center">
-  <img src="pics/venn_samples_BS.png" width="400" height="400"/>
-</p>
-<sub>Figure 2. Distribution of genes based on the institution.</sub>
-
+<sub>Figure 1. Distribution of samples and genes based on the institution.</sub>
 
 <p align="center">
   <img src="pics/rnaseq_2019-06-26_sequncing_depth.png"/>
 </p>
-<sub>Figure 3. Depth of sequencing based on the institution.</sub>
+<sub>Figure 2. Depth of sequencing based on the institution.</sub>
 
 Due to this discrepancies, the samples are processed in parallel but separated based on the institution they come from.
 They are merge once the normalisation step has been done.
@@ -41,7 +34,7 @@ may have come for the compensation between samples.
 Sanger samples are less, but the depth of sequencing is big, while Broad presents the reversed scenario.
 In this context, genes with lower expression migth be better captured by Sanger, and compensates the Broad samples.
 
-Before the batch correction using ComBat, an exploratory PCA is performed to check the data structure (Figure 4).
+Before the batch correction using ComBat, an exploratory PCA is performed to check the data structure (Figure 3).
 The first 2 principal components only explain a total of 23.33% of the data variablility. 
 Interestingly, there are two visible groups that are not based on the institution where the samples where sequencing.
 In fact, that separation does not match with any biological variable that is given in the matainformation of the samples.
@@ -49,17 +42,17 @@ In fact, that separation does not match with any biological variable that is giv
 <p align="center">
   <img src="pics/rnaseq_2019-06-26_PCA.png"/>
 </p>
-<sub>Figure 4. First 2 principal components PCA before batch correction using ComBat.</sub>
+<sub>Figure 3. First 2 principal components PCA before batch correction using ComBat.</sub>
 
 
 The batch correction is performed using tissue and duplicates as covariants.
 After this step, another PCA is performed. The groups are maintained, 
-but the components explains a tiny bit more (23.62%) of the variance (Figure 5). 
+but the components explains a tiny bit more (23.62%) of the variance (Figure 4). 
 
 <p align="center">
   <img src="pics/rnaseq_2019-06-26_PCAcomBat.png"/>
 </p>
-<sub>Figure 5. First 2 principal components PCA after batch correction using ComBat.</sub>
+<sub>Figure 4. First 2 principal components PCA after batch correction using ComBat.</sub>
 
 
 #Comparison to previous dataset
@@ -68,7 +61,7 @@ In order to assess the similarities between the new CMP release and
 the current dataset, a series of comparatory analysis are performed.
 
 In the CMP dataset, the samples that come from GENENTECH have been removed,
-and new ones from the Broad (CCLE) Institute have been added (Figure 6).
+and new ones from the Broad (CCLE) Institute have been added (Figure 5).
 Besides, the most of the genes are shared, 
 but the CMP dataset retains more genes (15991 against 15388).
 
@@ -77,20 +70,20 @@ but the CMP dataset retains more genes (15991 against 15388).
   <img align="left" src="pics/samples_voomComBat.png" width="350" height="350"/>
   <img align="right" src="pics/genes_voomComBat.png" width="350" height="350"/>
 </p>
-<sub>Figure 6. Shared number of samples and genes.</sub>
+<sub>Figure 5. Shared number of samples and genes.</sub>
 
 
 
 <p align="center">
   <img src="pics/voom_PCA.png"/>
 </p>
-<sub>Figure 7. First 2 principal components PCA before batch correction using ComBat.</sub>
+<sub>Figure 6. First 2 principal components PCA before batch correction using ComBat.</sub>
 
 
 <p align="center">
   <img src="pics/density_expression_voomComBat.png"/>
 </p>
-<sub>Figure 8. Density of sums of Expression per gene in each of the First 2 principal components PCA  batch correction using ComBat.</sub>
+<sub>Figure 7. Density of sums of Expression per gene in each of the First 2 principal components PCA  batch correction using ComBat.</sub>
 
 
 
