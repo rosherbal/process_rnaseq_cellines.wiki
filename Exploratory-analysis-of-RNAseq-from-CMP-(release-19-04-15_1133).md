@@ -5,8 +5,8 @@ The two sources are not only different in the number of sampless,
 but they also differ in the number of genes they retrive and the depth of sequencing (Figure 2 and 3).
 
 <p align="center">
-  <img align="left" src="pics/venn_samples_BS.png" width="350" height="350"/>
-  <img align="right" src="pics/venn_samples_BS.png" width="350" height="350"/>
+  <img align="left" src="pics/venn_samples_BS.png" width="340" height="300"/>
+  <img align="right" src="pics/venn_samples_BS.png" width="340" height="300"/>
 </p>
 <sub>Figure 1. Distribution of samples based on the institution.</sub>
 
