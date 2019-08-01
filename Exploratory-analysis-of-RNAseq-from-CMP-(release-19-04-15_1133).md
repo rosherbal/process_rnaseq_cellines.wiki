@@ -81,8 +81,8 @@ but the CMP dataset retains more genes (15991 against 15388).
 
 
 <p align="center">
-  <img src="pics/rnaseq_2019-06-26_PCA.png"/>
-  <img src="pics/voom_PCA.png"/>
+  <img src="pics/rnaseq_2019-06-26_PCA.png" width="400" height="400"/>
+  <img src="pics/voom_PCA.png" width="400" height="400"/>
 </p>
 <sub>Figure 7. First 2 principal components PCA before batch correction using ComBat.</sub>
 
