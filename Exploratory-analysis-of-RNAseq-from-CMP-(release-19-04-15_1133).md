@@ -5,13 +5,13 @@ The two sources are not only different in the number of sampless,
 but they also differ in the number of genes they retrive and the depth of sequencing (Figure 2 and 3).
 
 <p align="center">
-  <img src="pics/venn_samples_BS.png" width="200" height="200"/>
+  <img src="pics/venn_samples_BS.png" width="400" height="400"/>
 </p>
 <sub>Figure 1. Distribution of samples based on the institution.</sub>
 
 
 <p align="center">
-  <img src="pics/venn_samples_BS.png" width="200" height="200"/>
+  <img src="pics/venn_samples_BS.png" width="400" height="400"/>
 </p>
 <sub>Figure 2. Distribution of genes based on the institution.</sub>
 
@@ -63,16 +63,34 @@ but the components explains a tiny bit more (23.62%) of the variance (Figure 5).
 
 #Comparison to previous dataset
 
+In order to assess the similarities between the new CMP release and 
+the current dataset, a series of comparatory analysis are performed.
+
+In the CMP dataset, the samples that come from GENENTECH have been removed,
+and new ones from the Broad (CCLE) Institute have been added (Figure 6).
+Besides, the most of the genes are shared, 
+but the CMP dataset retains more genes (15991 against 15388).
+
+
 <p align="center">
+  <img src="pics/samples_voomComBat.png"/>
+  <img src="pics/genes_voomComBat.png"/>
+</p>
+<sub>Figure 6. Shared number of samples and genes.</sub>
+
+
+
+<p align="center">
+  <img src="pics/rnaseq_2019-06-26_PCA.png"/>
   <img src="pics/voom_PCA.png"/>
 </p>
-<sub>Figure 6. First 2 principal components PCA before batch correction using ComBat.</sub>
+<sub>Figure 7. First 2 principal components PCA before batch correction using ComBat.</sub>
 
 
 <p align="center">
   <img src="pics/density_expression_voomComBat.png"/>
 </p>
-<sub>Figure 7. Density of sums of Expression per gene in each of the First 2 principal components PCA  batch correction using ComBat.</sub>
+<sub>Figure 8. Density of sums of Expression per gene in each of the First 2 principal components PCA  batch correction using ComBat.</sub>
 
 
 
