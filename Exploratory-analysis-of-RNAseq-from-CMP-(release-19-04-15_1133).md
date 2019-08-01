@@ -1,1 +1,78 @@
-Welcome to the process_rnaseq_cellines wiki!
+The RNAseq dataset is released by [Cell Model Passports](https://cellmodelpassports.sanger.ac.uk/downloads) 
+in a table of 4 columns: gene, raw_counts, rfpk and dataset. The samples come from two different sources: 
+Sanger Institute and Broad CCLE institute. They represent a total of 1081 unique samples (Figure 1).
+The two sources are not only different in the number of sampless,
+but they also differ in the number of genes they retrive and the depth of sequencing (Figure 2 and 3).
+
+<p align="center">
+  <img src="pics/venn_samples_BS.png" width="200" height="200"/>
+</p>
+<sub>Figure 1. Distribution of samples based on the institution.</sub>
+
+
+<p align="center">
+  <img src="pics/venn_samples_BS.png" width="200" height="200"/>
+</p>
+<sub>Figure 2. Distribution of genes based on the institution.</sub>
+
+
+<p align="center">
+  <img src="pics/rnaseq_2019-06-26_sequncing_depth.png"/>
+</p>
+<sub>Figure 3. Depth of sequencing based on the institution.</sub>
+
+Due to this discrepancies, the samples are processed in parallel but separated based on the institution they come from.
+They are merge once the normalisation step has been done.
+
+During the step of removing non-expressed genes with average CPM <= 0, 
+the number of genes are reduced for both sets:
+- Sanger: 35004 -> 16492
+- Broad: 37260 -> 16634
+
+This number is further reduced once the datasets are merge (after normalisation),
+keeping only the common genes (15991). 
+It is worth to mention that, if the merge is done before removing the non-expressed genes,
+the shared genes between both datased are 34985. Once the removing step 
+(genes with average CPM <=0) is done, this set keeps 16523 genes (432 more genes).
+
+The difference of these numbers (15991 in the separated processing, and 16523 in the joined one)
+may have come for the compensation between samples. 
+Sanger samples are less, but the depth of sequencing is big, while Broad presents the reversed scenario.
+In this context, genes with lower expression migth be better captured by Sanger, and compensates the Broad samples.
+
+Before the batch correction using ComBat, an exploratory PCA is performed to check the data structure (Figure 4).
+The first 2 principal components only explain a total of 23.33% of the data variablility. 
+Interestingly, there are two visible groups that are not based on the institution where the samples where sequencing.
+In fact, that separation does not match with any biological variable that is given in the matainformation of the samples.
+
+<p align="center">
+  <img src="pics/rnaseq_2019-06-26_PCA.png"/>
+</p>
+<sub>Figure 4. First 2 principal components PCA before batch correction using ComBat.</sub>
+
+
+The batch correction is performed using tissue and duplicates as covariants.
+After this step, another PCA is performed. The groups are maintained, 
+but the components explains a tiny bit more (23.62%) of the variance (Figure 5). 
+
+<p align="center">
+  <img src="pics/rnaseq_2019-06-26_PCAcomBat.png"/>
+</p>
+<sub>Figure 5. First 2 principal components PCA after batch correction using ComBat.</sub>
+
+
+#Comparison to previous dataset
+
+<p align="center">
+  <img src="pics/voom_PCA.png"/>
+</p>
+<sub>Figure 6. First 2 principal components PCA before batch correction using ComBat.</sub>
+
+
+<p align="center">
+  <img src="pics/density_expression_voomComBat.png"/>
+</p>
+<sub>Figure 7. Density of sums of Expression per gene in each of the First 2 principal components PCA  batch correction using ComBat.</sub>
+
+
+
